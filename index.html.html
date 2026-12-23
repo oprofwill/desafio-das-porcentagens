@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#132b43">
+<meta name="description" content="Desafio interativo de porcentagem do Curso Preparatório Foco & Aprovação.">
+<title>Desafio das Porcentagens | Foco & Aprovação</title>
+<style>
+:root{--navy:#132b43;--navy2:#204664;--gold:#f4bd46;--ink:#172638;--muted:#536579;--paper:#f5f7fa;--white:#fff;--line:#d9e1e8;--good:#17624d;--goodbg:#e8f6ef;--bad:#a1303a;--badbg:#fff0ef;--shadow:0 14px 38px #132b4310}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #b87900;outline-offset:3px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+header{background:var(--navy);color:white;border-bottom:4px solid var(--gold)}
+.top{max-width:940px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 22px}
+.brand{font-size:15px;line-height:1.2;font-weight:850;letter-spacing:.025em;text-transform:uppercase}
+.brand small{display:block;color:#d4e0eb;font-size:11px;letter-spacing:.09em;margin-top:5px;font-weight:650}
+.brand strong{color:var(--gold)}
+.credit{display:block;text-transform:none;letter-spacing:0;font-size:13px;color:#e3edf5;font-weight:500;line-height:1.35;margin-top:7px}
+.header-right{display:flex;flex-direction:column;gap:5px;align-items:flex-end}.sound-toggle{color:#fff;background:#ffffff12;border:1px solid #ffffff42;border-radius:5px;padding:5px 9px;font-size:12px;min-height:32px;font-weight:700}.sound-toggle:hover{background:#ffffff25}.upgrade-banner{background:#fff1cf;color:#76500c;border-left:4px solid var(--gold);padding:10px 12px;border-radius:6px;font-weight:800;font-size:14px;margin-bottom:13px}.tag{font-size:12px;color:#d9e5ee;border:1px solid #ffffff38;padding:6px 10px;border-radius:5px;text-align:right}
+main{max-width:790px;margin:0 auto;padding:28px 20px 36px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:30px}
+.hero{background:linear-gradient(135deg,#132b43,#214d6c);color:white;padding:32px;border-radius:16px;position:relative;overflow:hidden}
+.hero:after{content:"%";font-size:210px;font-weight:900;line-height:1;position:absolute;right:-14px;top:-8px;color:#ffffff0b;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.09em;color:#b27500;margin:0 0 10px}
+.hero .eyebrow{color:var(--gold)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(32px,6vw,49px);line-height:1.08;letter-spacing:-.025em;margin-bottom:15px;max-width:520px}
+.hero p{font-size:17px;max-width:495px;color:#e6eef5;margin:0}
+.start-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.stage-select{display:block;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:16px;min-height:84px}
+.stage-select:hover{border-color:var(--navy2);background:#f8fafc}
+.stage-select span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.start-card{margin-top:18px}
+.start-card h2{font-size:20px;margin:0 0 7px}
+.start-card p{font-size:14px;color:var(--muted);margin:0}
+.primary,.secondary{min-height:48px;border-radius:9px;font-weight:750;padding:11px 18px}
+.primary{border:1px solid var(--gold);background:var(--gold);color:var(--navy)}
+.primary:hover{background:#ffd16c}
+.secondary{border:1px solid var(--line);background:#fff;color:var(--navy)}
+.secondary:hover{background:#f0f4f8}
+.full{width:100%}
+#best{font-size:13px;margin:14px 0 0;text-align:center;color:var(--muted)}
+.game-top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin-bottom:10px}
+.stat{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);font-weight:650}
+.stat b{color:var(--navy)}
+.progress{width:100%;height:9px;border-radius:10px;background:#dfe7ef;overflow:hidden;margin-bottom:16px}
+.progress span{display:block;height:100%;width:0%;background:var(--navy2);border-radius:10px;transition:width .25s}
+.game-card{padding:25px 28px}
+.timer-row{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:9px 11px;background:#edf3f7;border-radius:8px;margin-bottom:16px}.timer-label{display:block;color:var(--muted);font-size:11px;font-weight:650}.timer-row strong{color:var(--navy);font-size:25px;font-variant-numeric:tabular-nums;line-height:1.05}.time-track{height:8px;border-radius:8px;background:#d5e0ea;overflow:hidden}.time-track span{height:100%;display:block;width:100%;background:#248265;border-radius:8px;transition:width .15s linear}.timer-row.urgent{background:#ffe6df}.timer-row.urgent strong{color:#a1303a}.timer-row.urgent .time-track span{background:#b43647}.game-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.level-label{font-size:12px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;color:var(--navy2)}
+.step{font-size:12px;background:#eef3f7;color:var(--muted);padding:5px 9px;border-radius:5px;font-weight:650}
+#question{font-size:clamp(23px,4.5vw,31px);line-height:1.23;margin-bottom:21px;letter-spacing:-.012em;color:var(--navy)}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{min-height:69px;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;text-align:left;color:var(--ink);background:white;display:flex;align-items:center;gap:10px;font-weight:680;font-size:16px;overflow-wrap:anywhere}
+.option:not(:disabled):hover{background:#eef4f8;border-color:#7997ae}
+.letter{width:29px;height:29px;border-radius:6px;background:#e9eff4;color:var(--navy2);display:grid;place-items:center;font-weight:800;flex:none;font-size:14px}
+.option.correct{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.option.correct .letter{background:var(--good);color:white}
+.option.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.option.wrong .letter{background:var(--bad);color:white}
+.option.dim{opacity:.7}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.actions button{flex:1}
+.hint{background:#fff5dc;border-left:4px solid #d39924;border-radius:5px;padding:12px 14px;font-size:15px;margin-top:14px;color:#5e430a}
+.feedback{padding:15px 16px;margin-top:15px;border-left:4px solid;border-radius:6px}
+.feedback.good{background:var(--goodbg);border-color:var(--good)}
+.feedback.bad{background:var(--badbg);border-color:var(--bad)}
+.feedback h3{font-size:17px;margin:0 0 5px}
+.feedback p{font-size:15.5px;margin:0}
+.subtle{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.game-bottom{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:12px}
+#streak{font-size:13px;color:var(--muted);font-weight:650}
+.result{text-align:center}
+.score-ring{margin:14px auto 20px;width:140px;height:140px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--gold) 0%,#e5ecf1 0%);position:relative}
+.score-ring:before{content:"";position:absolute;inset:11px;background:white;border-radius:50%}
+.score-ring>div{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.score-ring strong{font-size:33px;color:var(--navy);line-height:1.1}
+.score-ring span{font-size:12px;color:var(--muted)}
+.result h2{font-size:28px;color:var(--navy);line-height:1.18;margin:8px 0}
+.result>p{font-size:16px;color:var(--muted)}
+.result-actions{display:grid;grid-template-columns:1fr;gap:10px;max-width:450px;margin:22px auto 0}
+.summary{margin-top:20px;text-align:left}
+.summary h3{font-size:17px;color:var(--navy);margin:0 0 10px}
+.summary-item{border-top:1px solid var(--line);padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.summary-item b{font-variant-numeric:tabular-nums;color:var(--navy)}
+.rulebook{margin-top:20px}
+.rulebook summary{cursor:pointer;font-weight:750;font-size:14px;color:var(--navy2)}
+.rulebook p,.rulebook li{font-size:14px}
+.rulebook ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+.rewards-intro{margin:0 0 18px!important;color:var(--navy)!important;font-weight:650}.reward-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:12px;color:var(--muted);font-weight:650;margin:5px 0 12px}.coin-info{display:flex;align-items:center;gap:5px;color:var(--navy)}.coin-dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--gold);border:2px solid #d9a027;color:#5b3d08;font-weight:850;font-size:12px}.reward-row #ship-name{margin-left:auto;color:var(--navy2)}.ship-info{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#173653;color:white;padding:8px 11px;border-radius:6px;margin-bottom:10px;font-size:13px;font-weight:750}.ship-info span:last-child{color:#e7c979;font-weight:600}.final-coins{display:inline-block;padding:8px 16px;border-radius:8px;background:#fff4d5;color:#79550c;font-weight:800}.mission-info{display:flex;align-items:center;gap:13px;background:#eef3f7;border-left:4px solid var(--gold);border-radius:6px;padding:12px 14px;margin-bottom:20px;color:var(--navy)}
+.mission-info strong{font-size:19px;white-space:nowrap}.mission-info span{font-size:13px;line-height:1.35;color:var(--muted)}
+.life-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 9px;font-size:13px;color:var(--muted);font-weight:700}
+.hearts{color:#b43647;letter-spacing:0;font-size:17px;line-height:1}.hearts .empty{color:#b2beca}.checkpoint{margin-left:auto;font-size:11px;color:var(--muted);font-weight:600}
+.arcade-card h2{font-size:28px;color:var(--navy);margin-bottom:8px}.arcade-intro{font-size:15px;color:var(--muted)}
+.arena{border:1px solid #354a63;background:#0b1a2d;border-radius:10px;overflow:hidden;touch-action:none}
+#platform{display:block;width:100%;height:auto;aspect-ratio:640/360}
+#arcade-status{margin:14px 0;color:var(--navy);font-size:15px;font-weight:650;min-height:45px}
+.arcade-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}.arcade-controls button{width:100%;min-height:56px}
+.steer{font-size:18px;touch-action:manipulation}.steer:disabled{background:#e6e9ee;border-color:#d9e1e8;color:#687886}.flight-start{grid-column:1/-1}.flight-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;color:var(--navy);font-size:14px}.flight-meta span span{color:var(--muted);font-weight:500}.flight-progress{margin-bottom:9px}.flight-progress span{background:var(--gold)}.accessible{color:var(--muted);font-size:12px;margin-top:12px}.accessible summary{cursor:pointer}
+#door-next{grid-column:1/-1}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:0 20px 28px}
+@media(max-width:560px){
+ .top{padding:14px 16px}.tag{max-width:110px;font-size:10px}.brand{font-size:13px}.credit{font-size:11px;max-width:225px}
+ main{padding:18px 13px 26px}.card,.game-card{padding:19px 16px;border-radius:12px}
+ .hero{padding:25px 20px;border-radius:12px}.hero p{font-size:15px}
+ .start-grid{grid-template-columns:1fr;gap:8px;margin:15px 0}.stage-select{min-height:61px;padding:11px 13px}
+ .options{grid-template-columns:1fr;gap:8px}.option{min-height:52px;padding:10px 12px;font-size:16px}
+ #question{margin-bottom:17px}.actions{margin-top:12px}
+ .mission-info{align-items:flex-start;gap:9px}.mission-info strong{font-size:17px}.life-row{gap:6px}.hearts{font-size:15px}.checkpoint{margin-left:0;font-size:10px}.arcade-card h2{font-size:24px}.arcade-controls{grid-template-columns:1fr 1fr}.game-bottom{margin-top:7px}.feedback p{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress span{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">Foco <strong>&amp;</strong> Aprovação<small>Curso preparatório</small><span class="credit">Organizado pelo professor Willberth Galeno</span></div><div class="header-right"><div class="tag">SEDUC-MA<br>São Bernardo</div><button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="Silenciar efeitos sonoros">🔊 Som</button></div></div></header>
+<main>
+<section id="welcome">
+ <div class="hero"><p class="eyebrow">Desafio interativo</p><h1>Desafio das Porcentagens</h1><p>Responda antes que o tempo acabe, pilote sua nave e desvie de asteroides. Avance por fases ilimitadas e treine o cálculo mental!</p></div>
+ <div class="card start-card">
+  <div class="mission-info"><strong>10 vidas</strong><span>Erros, tempo esgotado e colisões custam uma vida. A cada 10 fases, recupere as vidas. A cada 20 fases, sua nave evolui!</span></div>
+  <p class="rewards-intro">Ganhe moedas por acerto e desbloqueie uma nave aprimorada a cada ciclo de 20 fases.</p>
+  <h2>Como quer praticar?</h2><p>Jogue sem limite de fases ou escolha um tema para treinar continuamente. Novas perguntas são geradas a cada passagem.</p>
+  <div class="start-grid" id="stages"></div>
+  <button class="primary full" id="start">Começar desafio infinito</button>
+  <p id="best" hidden></p>
+ </div>
+</section>
+<section id="game" hidden aria-label="Desafio">
+ <div class="game-top"><span class="stat" id="counter">Fase 1</span><span class="stat" id="score"><b>0</b> acertos</span></div>
+ <div class="life-row"><span>Vidas</span><span id="hearts" class="hearts" role="img" aria-label="10 de 10 vidas">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</span><span id="checkpoint" class="checkpoint">Próximo ponto: fase 10</span></div>
+ <div class="reward-row"><span class="coin-info"><span class="coin-dot" aria-hidden="true">C</span><strong id="coins">0 moedas</strong></span><span id="reward-next">+10 por acerto</span><span id="ship-name">Nave inicial</span></div>
+ <div class="progress" role="progressbar" aria-label="Progresso até o ponto de controle" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="bar"></span></div>
+ <div class="card game-card">
+  <div id="upgrade-banner" class="upgrade-banner" role="status" hidden></div>
+  <div class="timer-row"><div><span class="timer-label">Tempo restante</span><strong id="timer" role="timer" aria-label="Tempo restante">30 s</strong></div><div class="time-track" role="progressbar" aria-label="Tempo restante" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="timer-bar"></span></div></div>
+  <div class="game-heading"><span id="level" class="level-label"></span><span id="step" class="step"></span></div>
+  <h2 id="question" tabindex="-1"></h2>
+  <div class="options" id="options" role="group" aria-label="Alternativas"></div>
+  <div class="hint" id="hint" hidden role="status"></div>
+  <div class="feedback" id="feedback" hidden role="status" aria-live="polite"><h3 id="feedback-title"></h3><p id="feedback-text"></p></div>
+  <div class="actions"><button class="secondary" id="hint-button" aria-controls="hint" aria-expanded="false">Ver dica</button><button class="primary" id="next" hidden>Próximo desafio</button></div>
+ </div>
+ <div class="game-bottom"><button class="subtle" id="home">Encerrar rodada</button><span id="streak">Sequência: 0 acertos</span></div>
+</section>
+<section id="arcade" hidden aria-label="Travessia espacial">
+ <div class="game-top"><span class="stat" id="arcade-counter"></span><span class="stat" id="arcade-lives"></span></div>
+ <article class="card arcade-card">
+  <p class="eyebrow">Missão espacial entre fases</p>
+  <h2>Travessia de asteroides</h2>
+  <p class="arcade-intro">Conduza a nave para uma faixa livre. Use as setas do teclado, os botões ou toque/deslize no cenário.</p>
+  <div class="ship-info"><span id="flight-ship">Nave inicial</span><span id="flight-sector">Ciclo 1</span></div>
+  <div class="flight-meta"><span><strong id="flight-level">Setor 1/20</strong> <span id="flight-difficulty">Fácil</span></span><strong id="flight-time">8 s</strong></div>
+  <div class="progress flight-progress" role="progressbar" aria-label="Progresso da travessia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="flight-bar"></span></div>
+  <div id="arena" class="arena"><canvas id="platform" width="640" height="360" aria-label="Nave espacial em cinco faixas, com asteroides em movimento"></canvas></div>
+  <p id="arcade-status" role="status" aria-live="polite">Prepare-se e toque em Iniciar voo.</p>
+  <div class="arcade-controls"><button class="secondary flight-start" id="run-start">Iniciar voo</button><button class="primary steer" id="left" disabled aria-label="Mover nave à esquerda">← Esquerda</button><button class="primary steer" id="right" disabled aria-label="Mover nave à direita">Direita →</button><button type="button" class="primary" id="door-next" hidden>Próxima fase</button></div>
+  <details class="accessible"><summary>Opção de acessibilidade</summary><button class="subtle" id="skip-run">Continuar sem o minijogo</button></details>
+  <button class="subtle" id="end-run">Encerrar rodada</button>
+ </article>
+</section>
+<section id="finish" hidden class="card result">
+ <p class="eyebrow">Desafio concluído</p><div class="score-ring" id="ring"><div><strong id="percent"></strong><span>de acertos</span></div></div>
+ <h2 id="result-title"></h2><p id="result-text"></p>
+ <div id="final-coins" class="final-coins"></div>
+ <div id="summary" class="summary"></div>
+ <div class="result-actions"><button class="primary" id="retry" hidden>Revisar as questões que errei</button><button class="secondary" id="again">Jogar novamente</button><button class="secondary" id="menu">Escolher outra etapa</button></div>
+</section>
+<details class="rulebook"><summary>Consultar as regras da porcentagem</summary><ul><li>100% = o total; 50% = a metade; 25% = a metade da metade.</li><li>10% = dividir por 10 (vírgula uma casa para a esquerda); 1% = dividir por 100 (duas casas).</li><li>5% = metade de 10%. Combine percentuais: 15% = 10% + 5%; 75% = 50% + 25%.</li><li>Regra geral: multiplique o valor pela taxa e divida por 100. Cancele dois zeros finais se o produto permitir; caso contrário, desloque a vírgula duas casas para a esquerda.</li></ul></details>
+</main>
+<footer>Curso Preparatório Foco &amp; Aprovação · Prática de Raciocínio Lógico e Matemática</footer>
+<script>
+"use strict";
+const levels=[
+ {name:"1. Regras de ouro",desc:"Total, metade, quarta parte e a vírgula"},
+ {name:"2. Atalhos mentais",desc:"Use 10%, 5%, 50% e combinações"},
+ {name:"3. Regra geral",desc:"Multiplique e divida por 100"},
+ {name:"4. Problemas do cotidiano",desc:"Resolva situações do cotidiano"}
+];
+// Gerador de desafios. Não há um número máximo fixado de fases.
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+const round=v=>Math.round((v+Number.EPSILON)*100)/100;
+const num=v=>round(v).toLocaleString("pt-BR",{maximumFractionDigits:2});
+const money=v=>round(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const part=(n,r)=>round(n*r/100);
+function hintFor(r){
+ if(r===100)return "100% é o valor total.";
+ if(r===50)return "Divida o valor por 2.";
+ if(r===25)return "Calcule a metade da metade.";
+ if(r===10)return "Desloque a vírgula uma casa para a esquerda.";
+ if(r===1)return "Desloque a vírgula duas casas para a esquerda.";
+ if(r===5)return "Calcule 10% e divida o resultado por 2.";
+ if(r===75)return "Some 50% e 25%.";
+ if(r%5===0){const tens=Math.floor(r/10);return (tens?"Calcule "+tens+" × 10%":"Calcule 10%")+(r%10===5?" e some mais 5%.":".")}
+ return "Multiplique o valor por "+r+" e divida o produto por 100.";
+}
+function explainPart(n,r){
+ const v=part(n,r),a=num(v),b=num(n);
+ if(r===100)return "100% é o total: "+b+".";
+ if(r===50)return b+" ÷ 2 = "+a+".";
+ if(r===25)return b+" ÷ 2 = "+num(n/2)+"; "+num(n/2)+" ÷ 2 = "+a+".";
+ if(r===10||r===1)return b+" ÷ "+(r===10?10:100)+" = "+a+". A vírgula anda "+(r===10?"uma casa":"duas casas")+" para a esquerda.";
+ if(r===5)return "10% de "+b+" = "+num(n/10)+". Metade = "+a+".";
+ if(r===75)return "50% = "+num(n/2)+"; 25% = "+num(n/4)+". Somando: "+a+".";
+ if(r%5===0){let t=Math.floor(r/10)*10;return "10% = "+num(n/10)+(r%10===5?"; "+t+"% = "+num(part(n,t))+" e 5% = "+num(n/20)+". Somando: "+a+".":". "+(r/10)+" × "+num(n/10)+" = "+a+".")}
+ const prod=n*r;return b+" × "+r+" = "+num(prod)+". "+num(prod)+" ÷ 100 = "+a+". "+(prod%100===0?"Os dois zeros finais podem ser cancelados.":"Desloque a vírgula duas casas à esquerda.");
+}
+function optionsFor(correct,candidates,formatter=num,max=Infinity,integer=false){
+ correct=round(correct);const values=[correct];const add=v=>{v=integer?Math.round(v):round(v);if(Number.isFinite(v)&&v>=0&&v<=max&&!values.includes(v))values.push(v)};
+ shuffle(candidates).forEach(v=>{if(values.length<4)add(v)});
+ let k=1;while(values.length<4){add(correct+k);if(values.length<4)add(correct-k);k++}
+ return values.map(formatter);
+}
+function makeNumeric(l,q,n,r,hint=hintFor(r),why=explainPart(n,r)){
+ const answer=part(n,r),candidates=[part(n,Math.max(1,r-5)),part(n,r+5),part(n,Math.max(1,r-10)),part(n,r+10),answer*2,answer/2,answer*10,answer/10,n];
+ return {l,q,a:optionsFor(answer,candidates),correct:0,hint,why,raw:answer,n,r};
+}
+function buildQuestion(l,index){
+ const tier=Math.min(6,Math.floor(index/20));
+ if(l===0){
+  const r=pick([100,50,25,10,1]),n=rand(11,60+tier*20)*pick([2,4,10,20]);
+  if(Math.random()<.3){
+   const formulas={100:["Manter o valor inteiro","Dividir por 2","Dividir por 10","Multiplicar por 2"],50:["Dividir por 2","Dividir por 4","Dividir por 10","Multiplicar por 2"],25:["Dividir por 2 duas vezes","Dividir por 5","Dividir por 10","Multiplicar por 4"],10:["Mover a vírgula uma casa à esquerda","Mover a vírgula duas casas à esquerda","Mover a vírgula à direita","Dividir por 2"],1:["Mover a vírgula duas casas à esquerda","Mover a vírgula uma casa à esquerda","Multiplicar por 100","Dividir por 2"]};
+   return {l,q:"Qual é o atalho para calcular "+r+"% de "+num(n)+"?",a:formulas[r],correct:0,hint:hintFor(r),why:explainPart(n,r),n,r};
+  }
+  return makeNumeric(l,"Quanto é "+r+"% de "+num(n)+"?",n,r);
+ }
+ if(l===1){
+  const r=pick([5,15,20,30,35,40,45,55,60,65,70,75,80,85,90,95]),n=rand(7,45+tier*15)*pick([10,20,40]);
+  return makeNumeric(l,"Calcule mentalmente: "+r+"% de "+num(n)+".",n,r);
+ }
+ if(l===2){
+  const r=pick([3,7,8,11,12,13,14,17,18,19,21,22,23,27,32,37,42,48,56]),n=rand(20,155+tier*35)*pick([1,2,5,10]);
+  return makeNumeric(l,"Usando a regra geral, quanto é "+r+"% de "+num(n)+"?",n,r);
+ }
+ // Problemas contextualizados com números de pessoas/objetos inteiros e preços com centavos.
+ const kind=rand(0,5);
+ const r=pick([5,10,12,15,20,25,30,35,40,50,60,70,75,80]);
+ const n=kind===1||kind===2?rand(10,60+tier*10)*5:rand(2,15+tier*4)*100;
+ const v=part(n,r);
+ if(kind===1||kind===2){
+  const increase=kind===2,final=round(n+(increase?v:-v));
+  const item=pick(["uma apostila","uma inscrição","uma mochila","uma camisa"]);
+  return {l,q:"O preço de "+item+" é "+money(n)+". Após um "+(increase?"aumento":"desconto")+" de "+r+"%, qual será o preço final?",a:optionsFor(final,[v,round(n-v),round(n+v),n,round(n+(increase?1:-1)*part(n,r+5)),round(n+(increase?1:-1)*part(n,Math.max(1,r-5)))],money),correct:0,hint:hintFor(r)+" Depois "+(increase?"some esse valor ao preço inicial.":"subtraia esse valor do preço inicial.")+"",why:explainPart(n,r)+" "+money(n)+(increase?" + ":" − ")+money(v)+" = "+money(final)+".",raw:final,n,r};
+ }
+ if(kind===3){
+  const errors=n-v;
+  return {l,q:"Em um simulado com "+num(n)+" questões, um candidato acertou "+r+"%. Quantas questões ele errou?",a:optionsFor(errors,[v,part(n,Math.max(1,r-5)),part(n,r+5),part(n,Math.max(1,100-r-5)),part(n,Math.min(100,100-r+5)),n],num,n,true),correct:0,hint:"Calcule os acertos e subtraia do total. "+hintFor(r),why:explainPart(n,r)+" Erros: "+num(n)+" − "+num(v)+" = "+num(errors)+".",raw:errors,n,r};
+ }
+ if(kind===5&&index>=20){
+  // Segunda porcentagem incide sobre um grupo, não sobre o total.
+  const pct=pick([50,25]),base=n*4,group=part(base,r),final=part(group,pct);
+  return {l,q:"De "+num(base)+" inscritos, "+r+"% são professores. Desses professores, "+pct+"% lecionam no ensino fundamental. Quantos o fazem?",a:optionsFor(final,[group,part(base,pct),part(group,10),part(group,75),part(base,Math.max(1,r-5))],num,base,true),correct:0,hint:"Primeiro encontre "+r+"% do total; depois "+pct+"% apenas desse grupo.",why:explainPart(base,r)+" Depois, "+explainPart(group,pct),raw:final,n:base,r};
+ }
+ const people=kind===0||kind===5,stem=people?"Uma escola tem "+num(n)+" estudantes. "+r+"% participam de um projeto de leitura. Quantos participam?":"Uma biblioteca recebeu "+num(n)+" livros. "+r+"% são de literatura. Quantos livros desse tipo chegaram?";
+ return {l,q:stem,a:optionsFor(v,[part(n,Math.max(1,r-5)),part(n,Math.min(100,r+5)),n-v,v/2,part(n,Math.max(1,r-10))],num,n,true),correct:0,hint:hintFor(r),why:explainPart(n,r)+" Portanto, "+num(v)+(people?" estudantes.":" livros."),raw:v,n,r};
+}
+function generateQuestion(index){
+ const l=chosenStage===null?(index<20?Math.floor(index/5):(index-20)%4):chosenStage;
+ let q;
+ for(let attempt=0;attempt<35;attempt++){q=buildQuestion(l,index);if(!seenQuestions.has(q.q))break}
+ seenQuestions.add(q.q);return q;
+}
+const $=id=>document.getElementById(id);
+// Efeitos originais sintetizados no navegador (sem arquivos ou serviços externos).
+let soundOn=true,audioContext=null;
+try{soundOn=localStorage.getItem("foco-som")!=="off"}catch(e){}
+function soundUI(){$("sound-toggle").textContent=soundOn?"🔊 Som":"🔇 Som";$("sound-toggle").setAttribute("aria-pressed",String(soundOn));$("sound-toggle").setAttribute("aria-label",soundOn?"Silenciar efeitos sonoros":"Ativar efeitos sonoros")}
+function unlockAudio(){
+ if(!soundOn)return;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ if(!audioContext)audioContext=new AC();if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+ }catch(e){}
+}
+function audioNote(frequency,delay,length,type="sine",volume=.065,endFrequency=frequency){
+ if(!soundOn||!audioContext||audioContext.state!=="running")return;
+ try{const o=audioContext.createOscillator(),g=audioContext.createGain(),t=audioContext.currentTime+delay;o.type=type;o.frequency.setValueAtTime(frequency,t);o.frequency.exponentialRampToValueAtTime(Math.max(45,endFrequency),t+length);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+length);o.connect(g);g.connect(audioContext.destination);o.start(t);o.stop(t+length+.03)}catch(e){}
+}
+function playSound(name){
+ if(!soundOn)return;
+ switch(name){
+ case "correct":audioNote(523,0,.12,"sine",.09);audioNote(659,.11,.12,"sine",.085);audioNote(784,.22,.2,"sine",.09);break;
+ case "wrong":audioNote(240,0,.22,"triangle",.055,140);break;
+ case "tick":audioNote(700,0,.075,"sine",.025);break;
+ case "timeout":audioNote(360,0,.13,"triangle",.06,190);audioNote(180,.14,.23,"sine",.05);break;
+ case "launch":audioNote(180,0,.24,"triangle",.06,440);break;
+ case "collision":audioNote(145,0,.24,"sawtooth",.035,58);audioNote(85,.05,.22,"triangle",.06,55);break;
+ case "clear":audioNote(440,0,.12,"sine",.075);audioNote(660,.13,.12,"sine",.075);audioNote(880,.25,.26,"sine",.08);break;
+ case "upgrade":[523,659,784,1047].forEach((f,i)=>audioNote(f,i*.12,.22,"triangle",.06));break;
+ }
+}
+document.addEventListener("pointerdown",unlockAudio,{passive:true});
+document.addEventListener("keydown",unlockAudio);
+$("sound-toggle").addEventListener("click",()=>{soundOn=!soundOn;try{localStorage.setItem("foco-som",soundOn?"on":"off")}catch(e){}soundUI();if(soundOn){unlockAudio();playSound("tick")}else if(audioContext&&audioContext.state==="running")audioContext.suspend().catch(()=>{})});
+soundUI();
+const MAX_LIVES=10;
+let deck=[],at=0,score=0,coins=0,streak=0,maxStreak=0,answers=[],answered=false,mode="all",lives=MAX_LIVES,restoreNotice=false,chosenStage=null,originalStage=null,seenQuestions=new Set(),previousCorrectIndex=-1;
+const shuffle=a=>{const copy=[...a];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy};
+function show(id){stopArcade();stopClock();for(const s of ["welcome","game","arcade","finish"])$(s).hidden=s!==id;window.scrollTo({top:0,behavior:"instant"});}
+function readBest(){try{return Number(localStorage.getItem("foco-porcentagem-recorde-fase")||0)}catch(e){return 0}}
+function saveBest(v){try{localStorage.setItem("foco-porcentagem-recorde-fase",String(Math.max(v,readBest())))}catch(e){}}
+function welcome(){show("welcome");const b=readBest();$("best").hidden=!b;$("best").textContent=b?"Seu recorde no desafio infinito: fase "+b:""}
+levels.forEach((l,i)=>{const b=document.createElement("button");b.className="stage-select";b.type="button";b.textContent=l.name;const span=document.createElement("span");span.textContent=l.desc+" · treino livre";b.append(span);b.addEventListener("click",()=>startInfinite(i));$("stages").append(b)});
+function initRound(m,stage,qs=[]){mode=m;chosenStage=stage;deck=[...qs];at=0;score=0;coins=0;streak=0;maxStreak=0;answers=[];lives=MAX_LIVES;restoreNotice=false;show("game");renderQuestion()}
+function startInfinite(stage=null){originalStage=stage;initRound(stage===null?"all":"stage",stage)}
+function startRetry(qs){if(qs.length)initRound("retry",null,qs)}
+function ensureQuestion(i){if(!deck[i]&&mode!=="retry")deck[i]=generateQuestion(i);return deck[i]}
+function shipTier(index){return Math.floor(index/20)+1}
+function shipName(index){const tier=shipTier(index);return tier===1?"Nave inicial":tier===2?"Nave exploradora":tier===3?"Nave interceptadora":"Nave aprimorada Mk "+tier}
+function rewardAt(index){return 10+5*Math.floor(index/10)}
+function update(){
+ const completed=at+(answered?1:0);$("coins").textContent=coins+" moedas";$("reward-next").textContent="+"+rewardAt(at)+" por acerto";$("ship-name").textContent=shipName(at);
+ $("hearts").replaceChildren(...Array.from({length:MAX_LIVES},(_,i)=>{const span=document.createElement("span");span.textContent=i<lives?"♥ ":"♡ ";if(i>=lives)span.className="empty";return span}));
+ $("hearts").setAttribute("aria-label",lives+" de "+MAX_LIVES+" vidas");
+ const nextPoint=Math.floor(completed/10)*10+10;
+ $("checkpoint").textContent=restoreNotice?"Vidas restauradas!":mode==="retry"&&deck.length<nextPoint?"Revisão das questões": "Próximo ponto: fase "+nextPoint;
+ $("counter").textContent=mode==="retry"?"Revisão "+(at+1)+" de "+deck.length:"Fase "+(at+1);
+ $("score").innerHTML="<b>"+score+"</b> "+(score===1?"acerto":"acertos");
+ const progressValue=completed>0&&completed%10===0&&answered?10:completed%10;
+ const progressMax=mode==="retry"?deck.length:10;
+ $("bar").style.width=(mode==="retry"?completed/progressMax*100:progressValue*10)+"%";
+ const p=$("bar").parentElement;p.setAttribute("aria-valuemax",progressMax);p.setAttribute("aria-valuenow",mode==="retry"?completed:progressValue);
+ $("streak").textContent="Sequência: "+streak+" "+(streak===1?"acerto":"acertos");
+}
+function renderQuestion(){
+ answered=false;restoreNotice=false;const q=ensureQuestion(at);if(!q){complete();return}
+ $("upgrade-banner").hidden=!(mode!=="retry"&&at>0&&at%20===0);$("upgrade-banner").textContent="Nave desbloqueada: "+shipName(at)+"! Novo ciclo, novas recompensas.";$("level").textContent=levels[q.l].name;$("step").textContent=mode==="retry"?"Revisão "+(at+1):"Fase "+(at+1);$("question").textContent=q.q;
+ $("options").replaceChildren();$("feedback").hidden=true;$("hint").hidden=true;$("hint").textContent="";$("hint-button").hidden=false;$("hint-button").setAttribute("aria-expanded","false");$("hint-button").textContent="Ver dica";$("next").hidden=true;
+ // Embaralha os distratores e escolhe uma letra diferente da anterior para a correta.
+ const entries=q.a.map((label,i)=>({label,correct:i===q.correct}));
+ const correct=entries.find(x=>x.correct),randomized=shuffle(entries.filter(x=>!x.correct));
+ const position=pick([0,1,2,3].filter(i=>i!==previousCorrectIndex));previousCorrectIndex=position;randomized.splice(position,0,correct);
+ randomized.forEach((o,i)=>{const b=document.createElement("button");b.type="button";b.className="option";b.dataset.correct=String(o.correct);const a=document.createElement("span");a.className="letter";a.textContent="ABCD"[i];const t=document.createElement("span");t.textContent=o.label;b.append(a,t);b.addEventListener("click",()=>choose(b,o,q));$("options").append(b)});
+ update();startClock(q);$("question").focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"});
+}
+function choose(b,o,q,timedOut=false){
+ if(answered)return;stopClock();answered=true;const ok=o.correct;playSound(timedOut?"timeout":ok?"correct":"wrong");
+ const gained=ok?rewardAt(at):0;coins+=gained;
+ if(ok){score++;streak++;maxStreak=Math.max(maxStreak,streak)}else{streak=0;lives=Math.max(0,lives-1)}
+ if((at+1)%10===0){lives=MAX_LIVES;restoreNotice=true}
+ answers.push({q,ok,coins:gained});if(mode==="all")saveBest(at+1);
+ for(const x of $("options").children){x.disabled=true;if(x===b&&!ok)x.classList.add("wrong");else if(x.dataset.correct==="true")x.classList.add("correct");else x.classList.add("dim")}
+ $("feedback").className="feedback "+(ok?"good":"bad");$("feedback-title").textContent=timedOut?"Tempo esgotado!":ok?"Acertou! Muito bem!":"Ainda não. Vamos aprender!";
+ $("feedback-text").textContent=(ok?"":"Resposta correta: "+q.a[q.correct]+". ")+q.why+(ok?" +"+gained+" moedas!":"")+(restoreNotice?" Ponto de controle alcançado! Todas as dez vidas foram restauradas.":(!ok?" Você perdeu uma vida.":""))+(lives===0&&(mode!=="retry"||at+1<deck.length)?" Você ficou sem vidas. Recomece do último ponto de controle.":"");$("feedback").hidden=false;$("hint-button").hidden=true;$("next").hidden=false;$("next").textContent=mode==="retry"&&at===deck.length-1?"Ver meu resultado":lives===0?"Recomeçar do ponto de controle":"Ir para a próxima fase";
+ update();$("feedback").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function complete(){
+ show("finish");const total=answers.length,rate=total?Math.round(score/total*100):0;
+ $("ring").style.background="conic-gradient(var(--gold) "+rate+"%, #e5ecf1 "+rate+"%)";$("percent").textContent=rate+"%";
+ $("result-title").textContent=rate===100?"Missão cumprida!":rate>=75?"Muito bem! Continue assim.":rate>=50?"Você está no caminho!":"Continue praticando!";
+ $("final-coins").textContent=coins+" moedas conquistadas";
+ $("result-text").textContent="Você acertou "+score+" de "+total+" questões. Sua melhor sequência nesta rodada: "+maxStreak+".";
+ $("summary").replaceChildren();const h=document.createElement("h3");h.textContent="Seu desempenho por etapa";$("summary").append(h);
+ levels.forEach((l,i)=>{const a=answers.filter(x=>x.q.l===i);if(!a.length)return;const row=document.createElement("div");row.className="summary-item";const name=document.createElement("span");name.textContent=l.name;const value=document.createElement("b");value.textContent=a.filter(x=>x.ok).length+"/"+a.length;row.append(name,value);$("summary").append(row)});
+ $("retry").hidden=answers.every(x=>x.ok);
+}
+
+// Temporizador por questão: tempo ajustado ao tipo de raciocínio.
+let clockHandle=null,clockRemaining=0,clockTotal=0,clockLast=0,lastTickSecond=-1;
+function stopClock(){if(clockHandle!==null){clearInterval(clockHandle);clockHandle=null}}
+function clockDisplay(){
+ const sec=Math.ceil(Math.max(0,clockRemaining)/1000),pct=Math.max(0,clockRemaining/clockTotal*100);
+ $("timer").textContent=sec+" s";$("timer-bar").style.width=pct+"%";
+ $("timer-bar").parentElement.setAttribute("aria-valuenow",Math.round(pct));
+ const row=$("timer").closest(".timer-row");row.classList.toggle("urgent",sec<=5);
+}
+function clockTick(){
+ const now=performance.now();clockRemaining=Math.max(0,clockRemaining-(now-clockLast));clockLast=now;clockDisplay();const sec=Math.ceil(clockRemaining/1000);if(sec>0&&sec<=5&&sec!==lastTickSecond){lastTickSecond=sec;playSound("tick")}
+ if(clockRemaining<=0&&!answered){stopClock();choose(null,{correct:false},deck[at],true)}
+}
+function pauseClock(){if(clockHandle!==null){clockTick();stopClock()}}
+function resumeClock(){if(answered||clockRemaining<=0||clockHandle!==null)return;clockLast=performance.now();clockHandle=setInterval(clockTick,100)}
+function startClock(q){stopClock();clockTotal=[25,30,35,45][q.l]*1000;clockRemaining=clockTotal;lastTickSecond=-1;clockDisplay();if(!document.hidden)resumeClock()}
+// Minijogo original de nave: desvie das ondas de asteroides até completar a travessia.
+const canvas=$("platform"),ctx=canvas.getContext("2d");
+const W=640,H=360,shipY=303,LANES=[65,192,320,448,575];
+const stars=Array.from({length:70},(_,i)=>({x:(i*83+17)%W,y:(i*47+11)%H,r:i%7===0?1.8:0.8,alpha:.22+(i%5)*.12}));
+let shipX=LANES[2],targetLane=2,rocks=[],running=false,finishedRun=false,raf=0,lastTime=0,elapsed=0,spawnElapsed=0,flightLevel=1,flightTier=1,duration=8,fallSpeed=100,waveInterval=1.5,safeLane=2,collisions=0;
+function stopArcade(){if(raf)cancelAnimationFrame(raf);raf=0;running=false;lastTime=0}
+function restartCheckpoint(){
+ const checkpoint=Math.floor((at+1)/10)*10;if(mode!=="retry")deck.length=checkpoint;
+ answers=answers.slice(0,checkpoint);at=checkpoint;score=answers.filter(x=>x.ok).length;coins=answers.reduce((sum,a)=>sum+(a.coins||0),0);
+ streak=0;maxStreak=0;for(const a of answers){streak=a.ok?streak+1:0;maxStreak=Math.max(maxStreak,streak)}
+ lives=MAX_LIVES;show("game");renderQuestion();
+}
+function setFlightControls(active){$("left").disabled=!active;$("right").disabled=!active}
+function resetFlight(){
+ shipX=LANES[2];targetLane=2;rocks=[];elapsed=0;spawnElapsed=0;safeLane=2;lastTime=0;
+}
+function flightUI(){
+ $("flight-time").textContent=Math.ceil(Math.max(0,duration-elapsed))+" s";
+ $("flight-bar").style.width=(Math.min(1,elapsed/duration)*100)+"%";
+ $("flight-bar").parentElement.setAttribute("aria-valuenow",Math.min(100,Math.round(elapsed/duration*100)));
+}
+function openArcade(){
+ show("arcade");flightLevel=(at%20)+1;flightTier=shipTier(at);const ramp=(flightLevel-1)/19;
+ // A velocidade, a quantidade de asteroides e o tempo de voo crescem gradualmente.
+ duration=8+Math.round(ramp*8);fallSpeed=105+Math.round(ramp*185);waveInterval=1.65-ramp*.93;collisions=0;finishedRun=false;resetFlight();
+ $("arcade-counter").textContent="Rumo à fase "+(at+2)+(mode==="retry"?" de "+deck.length:"");
+ $("arcade-lives").textContent="Vidas: "+lives+"/"+MAX_LIVES;
+ $("flight-level").textContent="Setor "+flightLevel+"/20";$("flight-ship").textContent=shipName(at);$("flight-sector").textContent="Ciclo "+flightTier;
+ $("flight-difficulty").textContent=flightLevel<=5?"Fácil":flightLevel<=10?"Moderado":flightLevel<=15?"Difícil":"Extremo";
+ $("arcade-status").textContent=restoreNotice?"Vidas restauradas! Inicie a travessia espacial.":flightLevel===1&&at>0?"Nova nave desbloqueada! Inicie um setor de adaptação antes de enfrentar obstáculos mais difíceis.":"Prepare-se para desviar dos asteroides.";
+ $("run-start").hidden=false;$("run-start").textContent="Iniciar voo";$("left").hidden=false;$("right").hidden=false;setFlightControls(false);$("door-next").hidden=true;
+ flightUI();draw();
+}
+function spawnWave(){
+ // Uma rota livre sempre existe, e a próxima rota segura é vizinha da anterior.
+ safeLane=pick([safeLane-1,safeLane,safeLane+1].filter(i=>i>=0&&i<LANES.length));
+ const count=flightLevel<=4?1:flightLevel<=9?2:flightLevel<=15?3:4;
+ const candidates=shuffle([0,1,2,3,4].filter(i=>i!==safeLane)).slice(0,count);
+ for(const lane of candidates)rocks.push({x:LANES[lane],y:-36,r:rand(20,31),rotation:Math.random()*Math.PI*2,spin:(Math.random()-.5)*1.2,points:Array.from({length:9},()=>.82+Math.random()*.18)});
+}
+function draw(){
+ if(!ctx)return;
+ ctx.clearRect(0,0,W,H);ctx.fillStyle="#0b1a2d";ctx.fillRect(0,0,W,H);
+ for(const star of stars){ctx.globalAlpha=star.alpha;ctx.fillStyle="#e1edf5";const y=(star.y+elapsed*22)%H;ctx.beginPath();ctx.arc(star.x,y,star.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ // Trilhas sutis permitem mover a nave para uma faixa livre em telas pequenas.
+ ctx.strokeStyle="#24415b";ctx.lineWidth=1;ctx.setLineDash([5,12]);for(let i=1;i<LANES.length;i++){const x=(LANES[i-1]+LANES[i])/2;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}ctx.setLineDash([]);
+ for(const rock of rocks){
+  ctx.save();ctx.translate(rock.x,rock.y);ctx.rotate(rock.rotation);ctx.beginPath();
+  rock.points.forEach((radius,i)=>{const a=i*Math.PI*2/rock.points.length,x=Math.cos(a)*rock.r*radius,y=Math.sin(a)*rock.r*radius;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});ctx.closePath();ctx.fillStyle="#a27657";ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="#d1ac86";ctx.stroke();
+  ctx.fillStyle="#684b3c";ctx.beginPath();ctx.arc(-rock.r*.25,-rock.r*.15,rock.r*.24,0,Math.PI*2);ctx.fill();ctx.restore();
+ }
+ // A nave ganha uma silhueta e pintura novas a cada ciclo, mantendo a colisão justa.
+ ctx.save();ctx.translate(shipX,shipY);
+ const hue=flightTier===1?207:(185+flightTier*29)%360,bodyColor=flightTier===1?"#a4c9e3":"hsl("+hue+" 66% 62%)",accent=flightTier===1?"#ffffff":"#f4bd46";
+ if(running){const flame=10+Math.sin(elapsed*26)*4;ctx.fillStyle="#f4bd46";ctx.beginPath();ctx.moveTo(-6,14);ctx.lineTo(0,14+flame);ctx.lineTo(6,14);ctx.fill();if(flightTier>=2){for(const dx of [-13,13]){ctx.fillStyle="#64dcff";ctx.beginPath();ctx.moveTo(dx-4,12);ctx.lineTo(dx,12+flame*.7);ctx.lineTo(dx+4,12);ctx.fill()}}}
+ ctx.fillStyle=bodyColor;ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(-22,16);ctx.lineTo(-8,12);ctx.lineTo(0,16);ctx.lineTo(8,12);ctx.lineTo(22,16);ctx.closePath();ctx.fill();
+ if(flightTier>=2){ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(-8,-5);ctx.lineTo(-26,-1);ctx.lineTo(-21,15);ctx.lineTo(-9,11);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(8,-5);ctx.lineTo(26,-1);ctx.lineTo(21,15);ctx.lineTo(9,11);ctx.closePath();ctx.fill()}
+ ctx.fillStyle="#ffffff";ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(-9,12);ctx.lineTo(9,12);ctx.closePath();ctx.fill();
+ ctx.fillStyle=flightTier>=3?"#64dcff":"#327aab";ctx.beginPath();ctx.ellipse(0,-4,5,9,0,0,Math.PI*2);ctx.fill();
+ if(flightTier>=3){ctx.strokeStyle=bodyColor;ctx.lineWidth=1.5;ctx.globalAlpha=.78;ctx.beginPath();ctx.ellipse(0,0,29,25,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
+ if(flightTier>=4){ctx.fillStyle=accent;ctx.fillRect(-3,9,6,4);ctx.fillRect(-17,3,4,5);ctx.fillRect(13,3,4,5)}
+ ctx.restore();
+ if(finishedRun){ctx.fillStyle="#0b1a2db8";ctx.fillRect(0,0,W,H);ctx.fillStyle="#f4bd46";ctx.font="700 29px system-ui";ctx.textAlign="center";ctx.fillText("TRAVESSIA CONCLUÍDA",W/2,H/2)}
+}
+function launch(){
+ if(finishedRun)return;
+ if(lives===0){restartCheckpoint();return}
+ if(running){stopArcade();$("run-start").textContent="Continuar voo";setFlightControls(false);$("arcade-status").textContent="Voo pausado.";return}
+ unlockAudio();playSound("launch");running=true;lastTime=0;$("run-start").textContent="Pausar voo";setFlightControls(true);$("arcade-status").textContent="Desvie dos asteroides e sobreviva até o cronômetro chegar a zero." ;raf=requestAnimationFrame(tick);
+}
+function steer(dir){if(!running||finishedRun)return;targetLane=Math.max(0,Math.min(4,targetLane+dir))}
+function setLane(lane){if(!running||finishedRun)return;targetLane=Math.max(0,Math.min(4,lane))}
+function collision(){
+ collisions++;playSound("collision");lives=Math.max(0,lives-1);stopArcade();resetFlight();$("arcade-lives").textContent="Vidas: "+lives+"/"+MAX_LIVES;$("run-start").textContent=lives===0?"Retomar ponto de controle":"Tentar voo novamente";setFlightControls(false);
+ $("arcade-status").textContent=lives===0?"Você perdeu a última vida. Retome do último ponto de controle.":"Colisão! Você perdeu uma vida. Tente novamente neste setor.";flightUI();draw();
+}
+function tick(t){
+ if(!running)return;
+ const dt=lastTime?Math.min((t-lastTime)/1000,.05):0;lastTime=t;elapsed+=dt;spawnElapsed+=dt;
+ const target=LANES[targetLane],delta=target-shipX,move=690*dt;shipX+=Math.abs(delta)<=move?delta:Math.sign(delta)*move;
+ if(spawnElapsed>=waveInterval){spawnElapsed-=waveInterval;spawnWave()}
+ for(const rock of rocks){rock.y+=fallSpeed*dt;rock.rotation+=rock.spin*dt;
+  if(Math.hypot(rock.x-shipX,rock.y-shipY)<rock.r+13){collision();return}}
+ rocks=rocks.filter(r=>r.y-r.r<H);
+ flightUI();
+ if(elapsed>=duration){finishedRun=true;stopArcade();playSound("clear");$("arcade-status").textContent="Travessia concluída! Próxima fase desbloqueada.";$("run-start").hidden=true;$("left").hidden=true;$("right").hidden=true;$("door-next").hidden=false;draw();return}
+ draw();raf=requestAnimationFrame(tick);
+}
+function advance(){stopArcade();if(lives===0){restartCheckpoint();return}at++;show("game");renderQuestion();if(at>0&&at%20===0&&mode!=="retry")playSound("upgrade")}
+$("run-start").addEventListener("click",launch);
+$("left").addEventListener("click",()=>steer(-1));$("right").addEventListener("click",()=>steer(1));
+function touchSteer(e){if(!running)return;const bounds=canvas.getBoundingClientRect(),x=(e.clientX-bounds.left)*W/bounds.width;setLane(LANES.reduce((best,v,i)=>Math.abs(v-x)<Math.abs(LANES[best]-x)?i:best,0))}
+canvas.addEventListener("pointerdown",e=>{touchSteer(e);if(canvas.setPointerCapture)canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="touch")touchSteer(e)});
+$("door-next").addEventListener("click",advance);$("skip-run").addEventListener("click",advance);
+document.addEventListener("keydown",e=>{if(!$("arcade").hidden&&running&&(e.code==="ArrowLeft"||e.code==="ArrowRight")){e.preventDefault();steer(e.code==="ArrowLeft"?-1:1)}});
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  if(running){stopArcade();$("run-start").textContent="Continuar voo";setFlightControls(false);$("arcade-status").textContent="Voo pausado."}
+  if(!$("game").hidden&&!answered)pauseClock();
+ }else if(!$("game").hidden&&!answered)resumeClock()
+});
+$("start").addEventListener("click",()=>startInfinite());
+$("hint-button").addEventListener("click",()=>{const wasOpen=!$("hint").hidden;$("hint").hidden=wasOpen;$("hint").textContent="Dica: "+deck[at].hint;$("hint-button").textContent=wasOpen?"Ver dica":"Ocultar dica";$("hint-button").setAttribute("aria-expanded",String(!wasOpen))});
+$("next").addEventListener("click",()=>{if(!answered)return;if(mode==="retry"&&at+1===deck.length){complete();return}if(lives===0){restartCheckpoint();return}openArcade()});
+$("retry").addEventListener("click",()=>startRetry(answers.filter(x=>!x.ok).map(x=>x.q)));
+$("again").addEventListener("click",()=>startInfinite(originalStage));
+function endRound(){if(!answers.length){welcome();return}if(confirm("Encerrar a rodada e visualizar o seu desempenho?"))complete()}
+$("home").addEventListener("click",endRound);$("end-run").addEventListener("click",endRound);
+$("menu").addEventListener("click",welcome);
+welcome();
+</script>
+</body>
+</html>
